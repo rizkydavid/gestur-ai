@@ -1,27 +1,5 @@
 [
     {
-        "name": "janji",
-        "text": "Oke",
-        "pattern": [
-            0,
-            0,
-            0,
-            1
-        ],
-        "active": true
-    },
-    {
-        "name": "metal",
-        "text": "keren bro",
-        "pattern": [
-            1,
-            0,
-            0,
-            1
-        ],
-        "active": true
-    },
-    {
         "name": "perkenalkan",
         "text": "perkenalkan nama saya",
         "pattern": [
@@ -88,12 +66,23 @@
         "active": true
     },
     {
-        "name": "tes",
-        "text": "saya izin jawab",
+        "name": "izin",
+        "text": "izin jawab",
         "pattern": [
             0,
             1,
             1,
+            1
+        ],
+        "active": true
+    },
+    {
+        "name": "metal",
+        "text": "Keren bro",
+        "pattern": [
+            1,
+            0,
+            0,
             1
         ],
         "active": true
