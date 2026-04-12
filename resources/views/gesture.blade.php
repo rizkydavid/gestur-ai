@@ -76,6 +76,13 @@ class="hidden fixed top-20 left-20 w-[600px] rounded-2xl overflow-hidden shadow-
 
 <script>
 
+let lastDetectedTime = 0;
+let detectionDelay = 2000; // 1.5 detik cooldown
+
+let stableCount = 0;
+let requiredStable = 8; // harus konsisten 5 frame
+let lastGestureCandidate = null;
+
 let hands;
 let camera;
 let gestureData=[];
@@ -320,18 +327,47 @@ for(let i=0;i<4;i++){
 fingers.push(landmarks[tips[i]].y < landmarks[pips[i]].y ? 1 : 0);
 }
 
+let detectedName = null;
+let detectedText = null;
+
 gestureData.forEach(g=>{
 let match=true;
 if(!g.active) return;
+
 for(let i=0;i<g.pattern.length;i++){
 if(g.pattern[i]!=fingers[i]){ match=false; break; }
 }
-if(match && lastSpoken!==g.name){
-speak(g.text);
-document.getElementById("detectedText").innerText=g.text;
-lastSpoken=g.name;
+
+if(match){
+detectedName = g.name;
+detectedText = g.text;
 }
 });
+
+// 🔥 STABILIZER
+if(detectedName === lastGestureCandidate){
+stableCount++;
+}else{
+stableCount = 0;
+lastGestureCandidate = detectedName;
+}
+
+// harus stabil dulu
+if(stableCount < requiredStable) return;
+
+// 🔥 COOLDOWN
+let now = Date.now();
+if(now - lastDetectedTime < detectionDelay) return;
+
+// 🔥 EKSEKUSI
+if(detectedName && lastSpoken !== detectedName){
+
+speak(detectedText);
+document.getElementById("detectedText").innerText = detectedText;
+
+lastSpoken = detectedName;
+lastDetectedTime = now;
+}
 }
 
 /* SPEAK */
