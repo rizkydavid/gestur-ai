@@ -1,18 +1,7 @@
 [
     {
-        "name": "perkenalkan",
-        "text": "perkenalkan nama saya",
-        "pattern": [
-            1,
-            0,
-            0,
-            0
-        ],
-        "active": true
-    },
-    {
         "name": "nama saya",
-        "text": "Mandala",
+        "text": "Awan dary arkana",
         "pattern": [
             1,
             1,
@@ -55,35 +44,24 @@
         "active": true
     },
     {
-        "name": "jari tengah",
-        "text": "saya marah",
+        "name": "tes",
+        "text": "saya izin jawab",
         "pattern": [
             0,
             1,
+            1,
+            1
+        ],
+        "active": true
+    },
+    {
+        "name": "perkenalkan",
+        "text": "perkenalkan nama saya",
+        "pattern": [
+            1,
+            0,
             0,
             0
-        ],
-        "active": true
-    },
-    {
-        "name": "izin",
-        "text": "izin jawab",
-        "pattern": [
-            0,
-            1,
-            1,
-            1
-        ],
-        "active": true
-    },
-    {
-        "name": "metal",
-        "text": "Keren bro",
-        "pattern": [
-            1,
-            0,
-            0,
-            1
         ],
         "active": true
     }
